@@ -94,3 +94,22 @@ currently validates Python only. JS/C++ results require the experimental Docker
 validator; they are not validated GUI Apply support. Windows GUI behavior of the
 new checkpoint must be checked separately. Do not describe a training probe or
 successful fixture test as independent real-model accuracy.
+
+## Optional explicit identifier assistance
+
+The first raw local readout learned all 12 inspected training probes but used
+familiar function/parameter names on all 48 changed-identifier requests. The
+separate `own_identifier_assistance.py` module can mechanically restore one
+explicit requested signature for a single-return function. It never picks an
+operation, supplies an algorithm or reads reference answers. Unbound source
+names, ambiguous signatures, capture and unsupported/nested scopes are rejected.
+This is **application assistance, not neural identifier-copying competence**.
+
+Enable explicitly with `--restore-identifiers` in the launcher (only for
+`.nppaicode`). The health response reports `identifier_assistance: true`.
+Without the flag, raw model output is preserved. Raw and assisted readouts are
+retained separately by `scripts/measure_identifier_assistance.py` and CI.
+The local assisted readout matched 12/16 Python, 16/16 JavaScript and 16/16 C++
+references; these are exposed, four-operation development views and are not
+functional results until Docker tests run. Four Python failures remain visible;
+assistance does not replace wrong algorithms or invent missing code.

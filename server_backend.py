@@ -84,6 +84,12 @@ def configured_inference_backend() -> DenseLocalBackend:
                     import torch
                     torch.set_num_threads(2)
                     inference_backend = OwnCodeBackend(path)
+                    assistance = os.getenv("NPPAI_RESTORE_IDENTIFIERS", "0")
+                    if assistance not in ("0", "1"):
+                        raise ValueError("Invalid identifier assistance setting")
+                    if assistance == "1":
+                        from own_identifier_assistance import IdentifierAssistedBackend
+                        inference_backend = IdentifierAssistedBackend(inference_backend)
                 except Exception as exc:
                     raise BackendUnavailable("Cannot load own code checkpoint; check file and tensor runtime") from exc
             else:
@@ -108,7 +114,8 @@ def inspect_configured_model() -> dict:
             return {"protocol_version": 1, "status": "ready", "backend": "nppai-code-rope-v1",
                     "model_id": backend.model_id, "context_bytes": backend.context_bytes,
                     "prompt_bytes": 0, "decode_profile": "own-byte-greedy-eos",
-                    "languages": ["python", "javascript", "cpp"], "quality": "experimental"}
+                    "languages": ["python", "javascript", "cpp"], "quality": "experimental",
+                    "identifier_assistance": getattr(backend, "identifier_assistance", False)}
         return {"protocol_version": 1, "status": "ready", "backend": "nppai-dense-v2",
                 "model_id": backend.model_id, "context_bytes": backend.weights["context"],
                 "prompt_bytes": getattr(backend, "prompt_bytes", 0),

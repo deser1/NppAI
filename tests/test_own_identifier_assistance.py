@@ -1,0 +1,27 @@
+import unittest
+from model_backends import GenerationRequest
+from own_identifier_assistance import restore
+from scripts.own_code_data import row
+
+
+class IdentifierAssistanceTests(unittest.TestCase):
+    def test_changes_only_identifiers_in_each_language(self):
+        for language in ('python','javascript','cpp'):
+            for operation in ('add','subtract','multiply','maximum'):
+                before=row(language,operation,'fn_a',('x','y'),0,'train')
+                after=row(language,operation,'fn_e',('left','right'),0,'development')
+                self.assertEqual(restore(before['answer'],GenerationRequest(**after['request'])),after['answer'])
+
+    def test_rejects_capture_unbound_names_ambiguous_signature_and_nested_scopes(self):
+        invalid=[('def f(x, y):\n    return max(x, y)\n','Implement g(max, other).'),
+                 ('def f(x, y):\n    return a + b\n','Implement g(left, right).'),
+                 ('def f(x, y):\n    return x + y\n','Implement g(a, b) and h(a, b).'),
+                 ('def f(x, y):\n    return sum(x for x in y)\n','Implement g(left, right).')]
+        for code,prompt in invalid:
+            with self.assertRaises(ValueError):restore(code,GenerationRequest(prompt=prompt))
+
+    def test_simultaneous_swap_and_string_literals_are_preserved(self):
+        request=GenerationRequest(prompt='Implement g(y, x).')
+        self.assertEqual(restore('def f(x, y):\n    return x - y\n',request),'def g(y, x):\n    return y - x\n')
+        request=GenerationRequest(prompt='@language javascript\nImplement g(left, right).')
+        self.assertEqual(restore('function f(x, y) {\n    return "x y";\n}\n',request),'function g(left, right) {\n    return "x y";\n}\n')

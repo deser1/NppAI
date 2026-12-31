@@ -5,6 +5,9 @@ on:
     paths:
       - 'own_code_engine.py'
       - 'own_code_validation.py'
+      - 'own_identifier_assistance.py'
+      - 'scripts/measure_identifier_assistance.py'
+      - 'tests/test_own_identifier_assistance.py'
       - 'scripts/own_code_data.py'
       - 'scripts/train_own_code_engine.py'
       - 'tests/test_own_code_engine.py'
@@ -29,7 +32,7 @@ jobs:
         run: |
           python -m pip install 'torch==2.5.1+cpu' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements-inference.txt
-      - run: python -m unittest discover -s tests -p 'test_own_code*.py' -v
+      - run: python -m unittest discover -s tests -p 'test_own*.py' -v
       - name: Build isolated three-language validator
         run: |
           docker build -t nppai-code-validator -f docker/own-code-validator.Dockerfile .
@@ -38,6 +41,8 @@ jobs:
         run: python scripts/train_own_code_engine.py --phase train --output measured
       - name: Test actual generated code in Python, JavaScript and C++
         run: python scripts/train_own_code_engine.py --phase measure --output measured --image "$NPPAI_VALIDATION_IMAGE"
+      - name: Measure optional mechanical name assistance separately
+        run: python scripts/measure_identifier_assistance.py --output measured --image "$NPPAI_VALIDATION_IMAGE"
       - name: Require container cleanup
         if: always()
         run: test -z "$(docker ps -aq --filter name=nppai-code-)"
