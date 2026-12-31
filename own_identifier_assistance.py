@@ -78,13 +78,33 @@ def restore(code,payload):
     return TOKENS.sub(lambda m:mapping.get(m['name'],m['name']) if m['name'] else m[0],code)
 
 
+def canonical_request(payload):
+    """Normalize only an explicit two-argument signature, never an operation.
+
+    This is compiler assistance. It intentionally maps the exposed identifier
+    views to familiar TRAIN signatures, not evidence of learned name transfer.
+    """
+    language,name,args=requested(payload)
+    if payload.assistant_prefix or payload.context:
+        raise ValueError('This initial signature profile requires an empty context and no assistant prefill')
+    if len(args)!=2:raise ValueError('This initial assistance profile requires two arguments')
+    signature=re.compile(r'\b'+re.escape(name)+r'\(\s*'+re.escape(args[0])+r'\s*,\s*'+re.escape(args[1])+r'\s*\)')
+    outside=signature.sub('',payload.prompt)
+    # Ambiguous natural-language variable references are not rewritten.
+    for identifier in (name,)+args:
+        if re.search(r'\b'+re.escape(identifier)+r'\b',outside):
+            raise ValueError('Identifiers outside the signature require an explicit unambiguous task')
+    return payload.model_copy(update={'prompt':signature.sub('fn_a(a, b)',payload.prompt)})
+
+
 class IdentifierAssistedBackend:
-    def __init__(self,backend):
+    def __init__(self,backend,normalize_input=True):
         self.backend=backend
+        self.normalize_input=normalize_input
         self.model_id=backend.model_id
         self.context_bytes=backend.context_bytes
         self.identifier_assistance=True
 
     def generate(self,payload):
-        response=self.backend.generate(payload)
+        response=self.backend.generate(canonical_request(payload) if self.normalize_input else payload)
         return type(response).model_validate({**response.model_dump(), 'output':restore(response.output,payload)})

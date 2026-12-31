@@ -108,21 +108,26 @@ validator; they are not validated GUI Apply support. Windows GUI behavior of the
 new checkpoint must be checked separately. Do not describe a training probe or
 successful fixture test as independent real-model accuracy.
 
-## Optional explicit identifier assistance
+## Optional explicit signature assistance
 
-The first raw local readout learned all 12 inspected training probes but used
-familiar function/parameter names on all 48 changed-identifier requests. The
-separate `own_identifier_assistance.py` module can mechanically restore one
-explicit requested signature for a single-return function. It never picks an
-operation, supplies an algorithm or reads reference answers. Unbound source
-names, ambiguous signatures, capture and unsupported/nested scopes are rejected.
-This is **application assistance, not neural identifier-copying competence**.
+The raw model learns the inspected TRAIN programs but returns familiar names
+on the changed-identifier views. The default raw backend remains available.
+With `--restore-identifiers`, the own application explicitly normalizes a unique
+two-argument requested signature to `fn_a(a, b)` before inference, then restores
+the caller's function and parameter names in the model-generated code.
+It does not choose an operation, supply an algorithm, read reference answers or
+execute a program. No new weights or third-party model is used.
 
-Enable explicitly with `--restore-identifiers` in the launcher (only for
-`.nppaicode`). The health response reports `identifier_assistance: true`.
-Without the flag, raw model output is preserved. Raw and assisted readouts are
-retained separately by `scripts/measure_identifier_assistance.py` and CI.
-The local assisted readout matched 12/16 Python, 16/16 JavaScript and 16/16 C++
-references; these are exposed, four-operation development views and are not
-functional results until Docker tests run. Four Python failures remain visible;
-assistance does not replace wrong algorithms or invent missing code.
+This is **application/compiler assistance, not learned identifier copying**.
+The normalized views map to familiar TRAIN prompts, so a successful readout is
+not independent generalization or proof of arbitrary-program capability. Raw,
+restoration-only and normalized readouts are retained separately in CI. The
+first local normalized readout matches 16/16 references per language; functional
+results require actual Docker execution, not a string comparison.
+
+Unbound source names, capture, ambiguous signatures, unsupported/nested scopes,
+nonempty context/prefill and ambiguous natural-language identifier references
+are rejected rather than silently rewritten. The profile is intended for simple
+empty-buffer two-argument functions. The health endpoint reports identifier
+assistance explicitly. An earlier restoration-only readout reached 12/16 Python
+and 16/16 JavaScript/C++; its four Python failures remain in the raw evidence.

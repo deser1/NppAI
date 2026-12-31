@@ -37,3 +37,11 @@ class IdentifierAssistanceTests(unittest.TestCase):
             self.assertNotIn('Traceback',r.stderr)
             r=subprocess.run(base+['--language','ruby'],capture_output=True,text=True)
             self.assertEqual(r.returncode,2)
+
+    def test_signature_normalization_never_changes_the_instruction(self):
+        from own_identifier_assistance import canonical_request
+        p=GenerationRequest(prompt='@language cpp\nImplement sum_two(left, right). Return the sum of the two integers.')
+        q=canonical_request(p)
+        self.assertEqual(q.prompt,'@language cpp\nImplement fn_a(a, b). Return the sum of the two integers.')
+        self.assertEqual(p.prompt,'@language cpp\nImplement sum_two(left, right). Return the sum of the two integers.')
+        with self.assertRaises(ValueError):canonical_request(GenerationRequest(prompt='Implement f(left, right). Return left.'))
