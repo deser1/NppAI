@@ -6,6 +6,14 @@ An independent C++ inference engine, custom model format and Python training pip
 
 **Status: experimental.** The plugin and validation infrastructure are tested; the current small research models are not general-purpose coding assistants.
 
+## Own multilingual code engine (experimental)
+
+A separate [own code-engine pilot](docs/own-code-engine.md) adds UTF-8 byte tokens,
+RoPE multi-head attention and training from random weights in Python, JavaScript
+and C++. No outside model or pretrained checkpoint is used. Its initial curriculum
+covers four integer operations, not general programming; actual functional results
+must be read separately from unit tests. The older released model remains available.
+
 ## What you can inspect
 
 - C++17 Transformer inference, runtime AVX2/FMA dispatch, scalar fallback and INT8 kernels.

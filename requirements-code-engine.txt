@@ -1,0 +1,3 @@
+# Additional tensor runtime for NppAI's own architecture/weights; no model package.
+-r requirements-inference.txt
+torch==2.5.1

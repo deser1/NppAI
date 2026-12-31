@@ -18,10 +18,10 @@ class NoRedirect(request.HTTPRedirectHandler):
         return None
 
 
-def connection_environment(model, port, existing=None, *, prompt_bytes=0, python_functions=False):
+def connection_environment(model, port, existing=None, *, prompt_bytes=0, python_functions=False, restore_identifiers=False):
     path = Path(model).expanduser().resolve(strict=True)
-    if not path.is_file() or path.suffix.lower() != '.nppai':
-        raise ValueError('Wskaz wyeksportowany model NppAI .nppai (nie .pth ani archiwum).')
+    if not path.is_file() or path.suffix.lower() not in ('.nppai', '.nppaicode'):
+        raise ValueError('Wskaz wyeksportowany model NppAI .nppai lub .nppaicode (nie obcy checkpoint).')
     if not 1 <= port <= 65535:
         raise ValueError('Port musi nalezec do zakresu 1..65535.')
     environment = dict(os.environ if existing is None else existing)
@@ -31,11 +31,19 @@ def connection_environment(model, port, existing=None, *, prompt_bytes=0, python
                        NPPAI_GENERATION_URL=f'http://127.0.0.1:{port}/api/v1/generate')
     if type(prompt_bytes) is not int or prompt_bytes < 0:
         raise ValueError("Invalid prompt byte boundary")
+    environment.pop("NPPAI_RESTORE_IDENTIFIERS", None)
+    if restore_identifiers:
+        if path.suffix.lower() != ".nppaicode":
+            raise ValueError("Identifier assistance requires the own code engine")
+        environment["NPPAI_RESTORE_IDENTIFIERS"] = "1"
     environment.pop("NPPAI_PROMPT_BYTES", None)
     environment.pop("NPPAI_PYTHON_FUNCTIONS", None)
     if prompt_bytes: environment["NPPAI_PROMPT_BYTES"] = str(prompt_bytes)
     if python_functions: environment["NPPAI_PYTHON_FUNCTIONS"] = "1"
-    if prompt_bytes or python_functions: environment["NPPAI_PLUGIN_MODE"] = "online"
+    if path.suffix.lower() == '.nppaicode' and (prompt_bytes or python_functions):
+        raise ValueError('Silnik kodu ma własny format promptu; pomiń --prompt-bytes i --python-functions.')
+    if prompt_bytes or python_functions or path.suffix.lower() == '.nppaicode':
+        environment["NPPAI_PLUGIN_MODE"] = "online"
     return environment
 
 
@@ -47,7 +55,7 @@ def readiness(port, key):
     if len(raw) > 4096:
         raise ValueError('Nieprawidlowa odpowiedz gotowosci NppAI.')
     result = json.loads(raw)
-    if (result.get('status') != 'ready' or result.get('backend') != 'nppai-dense-v2' or
+    if (result.get('status') != 'ready' or result.get('backend') not in ('nppai-dense-v2', 'nppai-code-rope-v1') or
             result.get('protocol_version') != 1 or not str(result.get('model_id', '')).startswith('sha256:') or
             type(result.get('context_bytes')) is not int or result['context_bytes'] <= 0):
         raise ValueError('Serwer nie potwierdzil zaladowania modelu NppAI.')
@@ -74,8 +82,8 @@ def wait_ready(server, port, key, timeout=60):
     raise RuntimeError('Uplynal czas startu NppAI. Sprawdz plik modelu i komunikaty serwera.')
 
 
-def run(model, port=8000, notepad=None, *, prompt_bytes=0, python_functions=False):
-    environment = connection_environment(model, port, prompt_bytes=prompt_bytes, python_functions=python_functions)
+def run(model, port=8000, notepad=None, *, prompt_bytes=0, python_functions=False, restore_identifiers=False):
+    environment = connection_environment(model, port, prompt_bytes=prompt_bytes, python_functions=python_functions, restore_identifiers=restore_identifiers)
     editor = Path(notepad).expanduser().resolve(strict=True) if notepad else None
     if editor and not editor.is_file():
         raise ValueError('Nie znaleziono pliku notepad++.exe.')
@@ -87,6 +95,10 @@ def run(model, port=8000, notepad=None, *, prompt_bytes=0, python_functions=Fals
                                '--host', '127.0.0.1', '--port', str(port)], cwd=ROOT, env=environment)
     try:
         health = wait_ready(server, port, environment['NPPAI_API_KEY'])
+        if Path(model).suffix.lower() == '.nppaicode' and health.get('backend') != 'nppai-code-rope-v1':
+            raise RuntimeError('Server did not load the own code engine')
+        if restore_identifiers and health.get("identifier_assistance") is not True:
+            raise RuntimeError("Server identifier assistance mismatch")
         if prompt_bytes and health.get("prompt_bytes") != prompt_bytes:
             raise RuntimeError("Server prompt boundary mismatch")
         if python_functions and health.get("decode_profile") != "python_function_beam8":
@@ -119,9 +131,10 @@ def main():
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--prompt-bytes', type=int, default=0)
     parser.add_argument('--python-functions', action='store_true')
+    parser.add_argument('--restore-identifiers', action='store_true', help='Jawna pomoc w nazwach dla własnego silnika kodu')
     args = parser.parse_args()
     try:
-        run(args.model, args.port, args.notepad, prompt_bytes=args.prompt_bytes, python_functions=args.python_functions)
+        run(args.model, args.port, args.notepad, prompt_bytes=args.prompt_bytes, python_functions=args.python_functions, restore_identifiers=args.restore_identifiers)
     except KeyboardInterrupt:
         print('\nSerwer NppAI zatrzymany.')
     except (OSError, ValueError, RuntimeError) as exc:
