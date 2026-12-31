@@ -25,3 +25,15 @@ class IdentifierAssistanceTests(unittest.TestCase):
         self.assertEqual(restore('def f(x, y):\n    return x - y\n',request),'def g(y, x):\n    return y - x\n')
         request=GenerationRequest(prompt='@language javascript\nImplement g(left, right).')
         self.assertEqual(restore('function f(x, y) {\n    return "x y";\n}\n',request),'function g(left, right) {\n    return "x y";\n}\n')
+
+    def test_cli_rejects_corrupt_model_and_unknown_language(self):
+        import subprocess,sys,tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'bad.nppaicode';path.write_bytes(b'bad')
+            base=[sys.executable,'scripts/generate_own_code.py','--model',str(path),'--prompt','Implement f(a, b).']
+            r=subprocess.run(base+['--language','python'],capture_output=True,text=True)
+            self.assertEqual(r.returncode,2)
+            self.assertNotIn('Traceback',r.stderr)
+            r=subprocess.run(base+['--language','ruby'],capture_output=True,text=True)
+            self.assertEqual(r.returncode,2)

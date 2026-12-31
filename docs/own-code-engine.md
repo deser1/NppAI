@@ -70,6 +70,19 @@ python scripts/train_own_code_engine.py --phase measure \
   --output models/own-code-v1 --image "$image_id"
 ```
 
+## Generate directly in all three measured languages
+
+Use the standalone CLI to receive source code without the Python-only editor
+validation restriction. The command prints source only; it never executes it:
+
+```powershell
+py -3.12 scripts/generate_own_code.py --model candidate.nppaicode --language javascript --restore-identifiers --prompt "Implement sum_two(a, b). Return the sum of the two integers."
+```
+
+Choose `python`, `javascript` or `cpp`. The same pipeline supports the own
+neural model and optional explicit identifier assistance. A passing integer
+example is not evidence that an arbitrary application will be correct.
+
 ## Use the frozen own engine with the plugin
 
 Install the inference service plus `requirements-code-engine.txt`, then use a
@@ -81,7 +94,7 @@ py -3.12 scripts/start_nppai.py --model "C:\Models\candidate.nppaicode" --notepa
 
 This selects the own local Python engine; the plugin's `online` routing label
 means loopback HTTP, not an outside model. The launcher checks health and starts
-a fresh editor process with a private session configuration. An example request:
+a fresh editor process with a private session configuration. For Python, use an empty UTF-8 `.py` document. JS/C++ generation in the current plugin panel is blocked by its Python-only preflight; use the standalone CLI above for those languages. An engine-level example request:
 
 ```text
 @language javascript
