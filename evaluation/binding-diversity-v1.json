@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "seed": 113,
+  "updates": 1024,
+  "learning_rate": 0.0003,
+  "batch_size": 8,
+  "prompt_bytes": 256,
+  "training_sha256": "3997e9943ad0c0fe09f2148bbfd44e90ae8902bdbbf767487871cf1a4107bada",
+  "argument_pairs": [
+    [
+      "aa",
+      "bb"
+    ],
+    [
+      "cc",
+      "dd"
+    ],
+    [
+      "gg",
+      "hh"
+    ],
+    [
+      "ii",
+      "jj"
+    ],
+    [
+      "kk",
+      "ll"
+    ],
+    [
+      "mm",
+      "nn"
+    ],
+    [
+      "oo",
+      "pp"
+    ],
+    [
+      "qq",
+      "rr"
+    ],
+    [
+      "left",
+      "right"
+    ],
+    [
+      "first",
+      "second"
+    ],
+    [
+      "values",
+      "other"
+    ],
+    [
+      "items",
+      "extra"
+    ],
+    [
+      "number",
+      "limit"
+    ],
+    [
+      "data",
+      "offset"
+    ],
+    [
+      "text",
+      "count"
+    ],
+    [
+      "operand",
+      "bound"
+    ]
+  ],
+  "arms": [
+    "jitter_control",
+    "diverse_arguments"
+  ],
+  "gate": {
+    "primary_min": 12,
+    "strict_improvement_over_both": true,
+    "retain_all_source_hits": true,
+    "promotion": false
+  },
+  "scope": "Exposed same-family development, not independent evaluation. New binding aliases derive only from TRAIN; decoder unchanged. Two original/two factorial/four body records per update; 0/8/16 leading spaces. Length and diversity change together; no unique mechanism claim."
+}

@@ -1,0 +1,1370 @@
+{
+  "archive_sha256": "4041377af392990d44d02d6b2fa74a72ba81c6f193715ae5ee9a3a2606259aa9",
+  "report_sha256": "5840decb71ac4f05673de796263ff6ec6846f8186ab12abafbecc884e51fde9f",
+  "scope": "Exposed historical development; syntactic categories are not a causal diagnosis.",
+  "arms": {
+    "source": {
+      "total": 60,
+      "functional_passed": 0,
+      "categories": {
+        "no_value_return": 41,
+        "syntax_error": 17,
+        "unbound_names": 2
+      },
+      "rows": [
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift0",
+          "output_sha256": "53778aae2198227165595846288f61090705e77d1a2ed504686fe44579abc2ab",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift1",
+          "output_sha256": "368890426a33a192018dafa41d7bb41a210e6c4403863435625ae7d3748a7e2d",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift0",
+          "output_sha256": "d5fdadf2dca520f56d8d6142bd7da8cfc3a89453771787bba7f877a438f2c1cc",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift1",
+          "output_sha256": "04ba48024dd1a170693dae691fca7443c33d73dfa47e15f02c657cae03167c30",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-long-args",
+          "output_sha256": "2ede2bdd6a08eba8c10566833db24152a9fdbfa50dac80a9200efd4e1968e642",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "fob"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift0",
+          "output_sha256": "53778aae2198227165595846288f61090705e77d1a2ed504686fe44579abc2ab",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift1",
+          "output_sha256": "368890426a33a192018dafa41d7bb41a210e6c4403863435625ae7d3748a7e2d",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift0",
+          "output_sha256": "d5fdadf2dca520f56d8d6142bd7da8cfc3a89453771787bba7f877a438f2c1cc",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift1",
+          "output_sha256": "ca301a577a7fa0541176cef2673921f75df692b9264457f0a6df3d3e4a97aa7f",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-long-args",
+          "output_sha256": "2ede2bdd6a08eba8c10566833db24152a9fdbfa50dac80a9200efd4e1968e642",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "fob"
+          ]
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift0",
+          "output_sha256": "9e163f872f6eaa105d3eb541b3400e6f8751bf6119983b5c869617a154273c74",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift1",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift0",
+          "output_sha256": "7ab934ce9d815e7bf2bea1245c0c10ed4feb7a240d20ec93efe925cd83cd6694",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift1",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-long-args",
+          "output_sha256": "dbf1d7a7a683e1c1c0e3230de79029f68e8c7c90bcc15ed76c04db21946b6835",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift0",
+          "output_sha256": "c06620b9ac304ca39416a4abb9064381d56726ddd57d3b33ff3675da0508b6c7",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift1",
+          "output_sha256": "11de6314ae7f040920cf2dd258829820f1cc1632e654c6f7ab7a24123c2f4c97",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift0",
+          "output_sha256": "895c9a5323bcacb4cd92ecea8e38276ab0697f7aaa0118500a21361229100eae",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift1",
+          "output_sha256": "cdb5911b3770d6e3fde98d69a097a6af83cdf3c103ed263fa914eedd8147ee3e",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-long-args",
+          "output_sha256": "226f40c6a54cfdb23474b79f7e31f2f6ec22f3e4e19cef77183fc25e166c796e",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift0",
+          "output_sha256": "edd6dbb7c9407a569d179b6cbe5c01614c414e12e88dc56e0e20ad5d8cb45ce5",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift1",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift0",
+          "output_sha256": "6f91b30a5f0b5ed018169d0b4912b19838dad5c5ed6d9453c40541ea150f0d22",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift1",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-long-args",
+          "output_sha256": "09e7cb259eb9580d699ccd66240810fc034432b8e42d1e54268a706caad5dc76",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift0",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift1",
+          "output_sha256": "bc1550c4782476b123177b2743ccb21a9e6194f2b21c8677ecf1fb0cf84bf193",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift0",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift1",
+          "output_sha256": "f86bbf78be27a476ede6ee2e72c01aff9f9394355e2052f6fa6ef675b67976af",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-long-args",
+          "output_sha256": "4aa8b05214d0a51bc3765020a13975f3f64ba8a5964a79fbf17d331511a7c4bc",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift0",
+          "output_sha256": "72c65626207a737f517f9d230b2e95a5be904048a3a10dc24711787348873174",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift1",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift0",
+          "output_sha256": "6f91b30a5f0b5ed018169d0b4912b19838dad5c5ed6d9453c40541ea150f0d22",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift1",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-long-args",
+          "output_sha256": "dbf1d7a7a683e1c1c0e3230de79029f68e8c7c90bcc15ed76c04db21946b6835",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift0",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift1",
+          "output_sha256": "bc1550c4782476b123177b2743ccb21a9e6194f2b21c8677ecf1fb0cf84bf193",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift0",
+          "output_sha256": "2ba7611c65e68d4151e8a2256561076bad95fad30fd382ac8c14366262a2363e",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift1",
+          "output_sha256": "61d967d0894ef28fc5fa1b1f9a7b9e9e417665ebe32cb904abbbc5b0d5b05648",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-long-args",
+          "output_sha256": "fb3b143203b7d4a07d836a9976ceafc8f092c2641c19aee33ee7425361dd3f1e",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift0",
+          "output_sha256": "edd6dbb7c9407a569d179b6cbe5c01614c414e12e88dc56e0e20ad5d8cb45ce5",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift1",
+          "output_sha256": "3d279c9ef30caa85e7da5f47a804be29332dc2533c45d4921e6f3f5b4b4950e9",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift0",
+          "output_sha256": "6f91b30a5f0b5ed018169d0b4912b19838dad5c5ed6d9453c40541ea150f0d22",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift1",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-long-args",
+          "output_sha256": "83b33396bc9547f640a005507ce38831b3ceea429aca63669e3633404022b89d",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift0",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift1",
+          "output_sha256": "9010cae13693e66c7f1d5ab0aedc85fc3b60a44c0d531b407fadc5c99ed43d7d",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift0",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift1",
+          "output_sha256": "6fcb09bba5a63a3375f1ef1d1bf313905fb93afaec23d316e7327aeb91473b52",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-long-args",
+          "output_sha256": "c036f1afd2a5ce25d44395d5768c23ca1ace05e7dd2b4aad408161cf193b6d0c",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift0",
+          "output_sha256": "3d279c9ef30caa85e7da5f47a804be29332dc2533c45d4921e6f3f5b4b4950e9",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift1",
+          "output_sha256": "517fa4a0bbe23150884e4617825959b8f1bbfde51ff597f37dcb391fc31b0aa8",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift0",
+          "output_sha256": "4bf5caae6bb8a120b48a85ba732f3a0153d0efb3b7fbc19b4ce33d8c3a314775",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift1",
+          "output_sha256": "63e185ab045178d6b6e0fe7e0721827a6af2eab62466e4fe2b11941c17b45600",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-long-args",
+          "output_sha256": "daf3f6aabc5703d1c16632c7dce034b358ddd4efe7a6bd989abe8be8c3e330fa",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift0",
+          "output_sha256": "9d8e8b4d8f1fa73ec7f5122d99cf89c6e19af56718464414f26c28ced4cf02c1",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift1",
+          "output_sha256": "f9c3596ed9e942c91a82f852e9df0947a039dbb31a75bf8e3162bfce7d840a3a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift0",
+          "output_sha256": "d826f7a0c5bb84b0fe6c6143cb9d8b8d474d4a15120d3eb116feff20ea4a3c06",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift1",
+          "output_sha256": "61d967d0894ef28fc5fa1b1f9a7b9e9e417665ebe32cb904abbbc5b0d5b05648",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-long-args",
+          "output_sha256": "7e18f2e044224a894560f052e895b288afeaeb9e96fbdbd410ae7736187cf20a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        }
+      ]
+    },
+    "fixed_position": {
+      "total": 60,
+      "functional_passed": 0,
+      "categories": {
+        "builtin_callable_return": 21,
+        "no_value_return": 11,
+        "other_output": 4,
+        "syntax_error": 13,
+        "unbound_names": 11
+      },
+      "rows": [
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift0",
+          "output_sha256": "1c15d32036e80d9571d4310fb8aaba29eec1f386012ddde68b68b2bb5a8e7363",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift1",
+          "output_sha256": "a89c128a0ace201f196d721a1c5c5de7206122b3e6b22e3b7545e0f5b6d53c3a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift0",
+          "output_sha256": "f32d5ad4dccf57ece1a149f688c06769b476bb5920941a0e4a486b10412cd39b",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "dd"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift1",
+          "output_sha256": "eb036f33a72f702177fa5e697a2b6dc58d8673b230cea8657e35262562956000",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-0-long-args",
+          "output_sha256": "d349e4d10e5cefc490e220a5845f18614c8707cbae884297c2813df0ba4121bd",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift0",
+          "output_sha256": "1c15d32036e80d9571d4310fb8aaba29eec1f386012ddde68b68b2bb5a8e7363",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift1",
+          "output_sha256": "e23e9a34e06048e6cd1644cb66ea59c131ebc39d43542d5411191516e0b14f88",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift0",
+          "output_sha256": "3976571f4f16329a41c5828f8ce53d2b752db4acf5a462eff1e8539ec8ff0b8a",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "cc",
+            "dd"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift1",
+          "output_sha256": "8421ba15f297d58f60b4206b6bf1f6917eef48c7eb877597662958b847807b42",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-long-args",
+          "output_sha256": "d349e4d10e5cefc490e220a5845f18614c8707cbae884297c2813df0ba4121bd",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift1",
+          "output_sha256": "1bd891429b25099abdf6bb711b74a3069653ecb4f1f8170b2208443d7673e83a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift0",
+          "output_sha256": "fe765e1862fc7d2d4305c3281521c142d326d1fe0397b8414218e15d7d0b0ddd",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift1",
+          "output_sha256": "5ff4b094b1fe17521133165c9d3a13747a2111cce8d6f8c19dce8057f99da395",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift0",
+          "output_sha256": "a547ff3cda6a243bac497b1b93f67c8f1b1d517f202a2c7eef66688a1954ba5e",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift1",
+          "output_sha256": "65efbafd40816f40b9092938f83b7e29295c03e351d4fdc9f7b22bf4d8a533a2",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-long-args",
+          "output_sha256": "5c26bb899c4e6a4b79a4748ecb14713dcedb043c01dacaf8a362a388405e0c43",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift0",
+          "output_sha256": "535a89bc5750261a28d26bc5f3876d392f874dd7b94d0667b09597c4c32454f7",
+          "functional_status": 1,
+          "category": "other_output",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift1",
+          "output_sha256": "116b2bbcb53c327aab7dd235371bd3efb85ca925dc8316585c28e083a9a6bd00",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift0",
+          "output_sha256": "82cd8c819e489c53570cd9929ba2df04224ba9dbb8f45ffac813dd9fc28f85a4",
+          "functional_status": 1,
+          "category": "other_output",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift1",
+          "output_sha256": "65efbafd40816f40b9092938f83b7e29295c03e351d4fdc9f7b22bf4d8a533a2",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift1",
+          "output_sha256": "90960c244d59090b8c5f347992c9626344bcf32a4a98aa684d32e7c396b859be",
+          "functional_status": 1,
+          "category": "other_output",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-long-args",
+          "output_sha256": "04512f09f268c03f474300475b457fdaabdc48a7416f7b02c6c574f26bf05f03",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift0",
+          "output_sha256": "e2551f748380428e632bd45fd158abf05f08b5e178604b59b47f41c7a6029a7c",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift1",
+          "output_sha256": "116b2bbcb53c327aab7dd235371bd3efb85ca925dc8316585c28e083a9a6bd00",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift0",
+          "output_sha256": "55007479f79d944ba931b9e46c66ba74f2cce992ccebe2e8c9c1009f60f10867",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift1",
+          "output_sha256": "65efbafd40816f40b9092938f83b7e29295c03e351d4fdc9f7b22bf4d8a533a2",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift0",
+          "output_sha256": "5b3cc3030101be602f39f57c7a2ff65f01f49ff41e24b9c5bb2c0d40ecd15fa8",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "cc"
+          ]
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift0",
+          "output_sha256": "b8475ba7c4b3ea4723eb73fd3bd365aa66a6159d81c57cfe114702c129ae8cfb",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "cc"
+          ]
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-long-args",
+          "output_sha256": "1807e8d78a626c1b58185717507f220f9faf7783ae5c842c5c7a8cdf0b924399",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "c"
+          ]
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift0",
+          "output_sha256": "535a89bc5750261a28d26bc5f3876d392f874dd7b94d0667b09597c4c32454f7",
+          "functional_status": 1,
+          "category": "other_output",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift1",
+          "output_sha256": "fe765e1862fc7d2d4305c3281521c142d326d1fe0397b8414218e15d7d0b0ddd",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift1",
+          "output_sha256": "b8475ba7c4b3ea4723eb73fd3bd365aa66a6159d81c57cfe114702c129ae8cfb",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "cc"
+          ]
+        },
+        {
+          "id": "dev-sum_squares-0-long-args",
+          "output_sha256": "bca4068069469d32ceee69ebb59c887a0cd6c2ed7b8c1267b6f86562f58e9544",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-long-args",
+          "output_sha256": "2360d94518cf422f8ee4f2fdd812c2b288bd5d0557716d02a5bd1cdc28f460be",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        }
+      ]
+    },
+    "position_jitter": {
+      "total": 60,
+      "functional_passed": 0,
+      "categories": {
+        "builtin_callable_return": 33,
+        "no_value_return": 7,
+        "other_output": 1,
+        "syntax_error": 4,
+        "unbound_names": 15
+      },
+      "rows": [
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift0",
+          "output_sha256": "ff7e32b9bee7f3853d68c3d3cbb859fcdae891540cdda1bc1ca99339ecede180",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "bb"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-0-name0-args1-shift1",
+          "output_sha256": "ff7e32b9bee7f3853d68c3d3cbb859fcdae891540cdda1bc1ca99339ecede180",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "bb"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift0",
+          "output_sha256": "3dbdb847518dca228b5005b87800567ee98713ee855e3f75aefa45c5c0e130a2",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "bb"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-0-name1-args1-shift1",
+          "output_sha256": "3dbdb847518dca228b5005b87800567ee98713ee855e3f75aefa45c5c0e130a2",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "bb"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-0-long-args",
+          "output_sha256": "d349e4d10e5cefc490e220a5845f18614c8707cbae884297c2813df0ba4121bd",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift0",
+          "output_sha256": "ff7e32b9bee7f3853d68c3d3cbb859fcdae891540cdda1bc1ca99339ecede180",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "bb"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-name0-args1-shift1",
+          "output_sha256": "e492a5cc490af06859bed1c12ec9256562c279a34a3a9c48fa038cf97b19e4df",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "dd"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift0",
+          "output_sha256": "f32d5ad4dccf57ece1a149f688c06769b476bb5920941a0e4a486b10412cd39b",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "dd"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-name1-args1-shift1",
+          "output_sha256": "f32d5ad4dccf57ece1a149f688c06769b476bb5920941a0e4a486b10412cd39b",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa",
+            "dd"
+          ]
+        },
+        {
+          "id": "dev-absolute_gap-2-long-args",
+          "output_sha256": "d349e4d10e5cefc490e220a5845f18614c8707cbae884297c2813df0ba4121bd",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-0-long-args",
+          "output_sha256": "7e18f2e044224a894560f052e895b288afeaeb9e96fbdbd410ae7736187cf20a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift0",
+          "output_sha256": "fe765e1862fc7d2d4305c3281521c142d326d1fe0397b8414218e15d7d0b0ddd",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-all_positive-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift0",
+          "output_sha256": "6111e5665b437012835d7811a19ee0b8ab7ad218b16b8b294f49e851d73c9113",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "cc"
+          ]
+        },
+        {
+          "id": "dev-all_positive-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-all_positive-2-long-args",
+          "output_sha256": "2f81d60a3cdeed1110ba9f67d5ebfb6f7f0786d8a642bd8f86d893e34b05b6df",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift0",
+          "output_sha256": "0fd4e85664b2d1d4c791ab1b10a09c768c581929147ae990fbf402e6adcebf88",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-clamp_zero-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift0",
+          "output_sha256": "79f5a557b8eec737dc4b28141f99f6e6f1cbcbade180d8e3b76332bfa75ebb7d",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-clamp_zero-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-0-long-args",
+          "output_sha256": "e377186d1317bc0f291b9a360dab54ab5503cc9cfcf37c555ebddb0c04eb3541",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name0-args1-shift1",
+          "output_sha256": "0fd4e85664b2d1d4c791ab1b10a09c768c581929147ae990fbf402e6adcebf88",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-clamp_zero-2-name1-args1-shift1",
+          "output_sha256": "79f5a557b8eec737dc4b28141f99f6e6f1cbcbade180d8e3b76332bfa75ebb7d",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "aa"
+          ]
+        },
+        {
+          "id": "dev-clamp_zero-2-long-args",
+          "output_sha256": "42806648901dd87473dd4e0299ff5d8faad6449e632cd525fbaa48d90acb55ac",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-0-long-args",
+          "output_sha256": "7e18f2e044224a894560f052e895b288afeaeb9e96fbdbd410ae7736187cf20a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-count_negative-2-long-args",
+          "output_sha256": "4d6deae693fa6daa81ac4060597ee9a17845c6873dde732d1770835b4b69ad2f",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-0-long-args",
+          "output_sha256": "7e18f2e044224a894560f052e895b288afeaeb9e96fbdbd410ae7736187cf20a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-reverse_text-2-long-args",
+          "output_sha256": "2f81d60a3cdeed1110ba9f67d5ebfb6f7f0786d8a642bd8f86d893e34b05b6df",
+          "functional_status": 1,
+          "category": "syntax_error",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift0",
+          "output_sha256": "bf3ea53b1b0bd00c3bcc5c3451384630a3f82fb10b94c370f683480f57a47f59",
+          "functional_status": 1,
+          "category": "other_output",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-0-long-args",
+          "output_sha256": "004e17e4e6e9ea84e8c3aa87235e840084dc387029034a936454e92bb1429626",
+          "functional_status": 1,
+          "category": "unbound_names",
+          "unbound_names": [
+            "a"
+          ]
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift0",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name0-args1-shift1",
+          "output_sha256": "5b1ed64dfbdb9d15fe2b70c8b03fecfb54146f89f4aa835991442959c8cce0f3",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift0",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-name1-args1-shift1",
+          "output_sha256": "e6acea7c8acf3264d69634cf3a4fd33c764203d29f53f33193a9309f63d90996",
+          "functional_status": 1,
+          "category": "builtin_callable_return",
+          "unbound_names": []
+        },
+        {
+          "id": "dev-sum_squares-2-long-args",
+          "output_sha256": "7e18f2e044224a894560f052e895b288afeaeb9e96fbdbd410ae7736187cf20a",
+          "functional_status": 1,
+          "category": "no_value_return",
+          "unbound_names": []
+        }
+      ]
+    }
+  }
+}
