@@ -1,0 +1,13 @@
+{
+  "version": 3,
+  "seed": 307,
+  "updates": 2048,
+  "source": "own-v2-c396d638",
+  "scope": "Exposed development graphs; new wording is held out, not an independent arbitrary-program benchmark",
+  "positive_batch": {"v1":2,"v2_single":1,"v2_composition":1,"new_single":4,"new_composition":4},
+  "contrastive_extra_batch": 4,
+  "contrastive_loss": "positive mean NLL + 0.5 mean relu(0.02 + correct NLL - wrong-operation NLL)",
+  "optimizer": "AdamW beta .9/.999 eps 1e-8 decay .01 clip 1; warmup32 .0002 cosine .00002",
+  "gates": {"v2_single":54,"v2_composition_each":12,"new_single":54,"new_composition":18,"bidirectional_pairs":9,"lost_previous_passes":0},
+  "promotion": false
+}
