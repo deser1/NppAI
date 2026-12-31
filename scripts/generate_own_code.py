@@ -13,7 +13,7 @@ def main():
     parser.add_argument('--language',choices=('python','javascript','cpp'),required=True)
     parser.add_argument('--prompt',required=True)
     parser.add_argument('--restore-identifiers',action='store_true')
-    parser.add_argument('--max-new-tokens',type=int,default=192)
+    parser.add_argument('--max-new-tokens',type=int,default=512)
     a=parser.parse_args()
     try:
         import torch
