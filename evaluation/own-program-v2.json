@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "source_sha256": "a018c62a5555fa2826a2e7b41b8254efb054864ea9aa8f1f56f82029656c8439",
+  "banks_sha256": "86c88a71f155fbf96cb593c6e919cd641b874070769942066d464d561c070679",
+  "seed": 211,
+  "updates": 3072,
+  "batch_size": 12,
+  "replay_per_batch": 4,
+  "single_per_batch": 4,
+  "composition_per_batch": 4,
+  "peak_learning_rate": 0.0003,
+  "floor_learning_rate": 3e-05,
+  "counts": {
+    "single_train": 216,
+    "composition_train": 216,
+    "single_development": 72,
+    "composition_development": 24,
+    "composition_wording_development": 24
+  },
+  "held_out_graphs": [
+    [
+      "add",
+      "multiply"
+    ],
+    [
+      "subtract",
+      "maximum"
+    ],
+    [
+      "multiply",
+      "add"
+    ],
+    [
+      "maximum",
+      "subtract"
+    ]
+  ],
+  "gate": {
+    "single_min": 54,
+    "composition_min": 12,
+    "composition_new_wording_min": 12,
+    "retain_every_v1_functional_hit": true
+  },
+  "scope": "Twelve new algorithm families and composition of four known primitives in three languages. Graph split is semantic. No new-name restoration or normalization for new programs. Exposed development, not independent general-purpose accuracy.",
+  "promotion": false
+}
