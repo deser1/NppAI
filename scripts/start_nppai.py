@@ -20,8 +20,8 @@ class NoRedirect(request.HTTPRedirectHandler):
 
 def connection_environment(model, port, existing=None, *, prompt_bytes=0, python_functions=False):
     path = Path(model).expanduser().resolve(strict=True)
-    if not path.is_file() or path.suffix.lower() != '.nppai':
-        raise ValueError('Wskaz wyeksportowany model NppAI .nppai (nie .pth ani archiwum).')
+    if not path.is_file() or path.suffix.lower() not in ('.nppai', '.nppaicode'):
+        raise ValueError('Wskaz wyeksportowany model NppAI .nppai lub .nppaicode (nie obcy checkpoint).')
     if not 1 <= port <= 65535:
         raise ValueError('Port musi nalezec do zakresu 1..65535.')
     environment = dict(os.environ if existing is None else existing)
@@ -35,7 +35,10 @@ def connection_environment(model, port, existing=None, *, prompt_bytes=0, python
     environment.pop("NPPAI_PYTHON_FUNCTIONS", None)
     if prompt_bytes: environment["NPPAI_PROMPT_BYTES"] = str(prompt_bytes)
     if python_functions: environment["NPPAI_PYTHON_FUNCTIONS"] = "1"
-    if prompt_bytes or python_functions: environment["NPPAI_PLUGIN_MODE"] = "online"
+    if path.suffix.lower() == '.nppaicode' and (prompt_bytes or python_functions):
+        raise ValueError('Silnik kodu ma własny format promptu; pomiń --prompt-bytes i --python-functions.')
+    if prompt_bytes or python_functions or path.suffix.lower() == '.nppaicode':
+        environment["NPPAI_PLUGIN_MODE"] = "online"
     return environment
 
 
@@ -47,7 +50,7 @@ def readiness(port, key):
     if len(raw) > 4096:
         raise ValueError('Nieprawidlowa odpowiedz gotowosci NppAI.')
     result = json.loads(raw)
-    if (result.get('status') != 'ready' or result.get('backend') != 'nppai-dense-v2' or
+    if (result.get('status') != 'ready' or result.get('backend') not in ('nppai-dense-v2', 'nppai-code-rope-v1') or
             result.get('protocol_version') != 1 or not str(result.get('model_id', '')).startswith('sha256:') or
             type(result.get('context_bytes')) is not int or result['context_bytes'] <= 0):
         raise ValueError('Serwer nie potwierdzil zaladowania modelu NppAI.')
@@ -87,6 +90,8 @@ def run(model, port=8000, notepad=None, *, prompt_bytes=0, python_functions=Fals
                                '--host', '127.0.0.1', '--port', str(port)], cwd=ROOT, env=environment)
     try:
         health = wait_ready(server, port, environment['NPPAI_API_KEY'])
+        if Path(model).suffix.lower() == '.nppaicode' and health.get('backend') != 'nppai-code-rope-v1':
+            raise RuntimeError('Server did not load the own code engine')
         if prompt_bytes and health.get("prompt_bytes") != prompt_bytes:
             raise RuntimeError("Server prompt boundary mismatch")
         if python_functions and health.get("decode_profile") != "python_function_beam8":

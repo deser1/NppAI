@@ -7,6 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
+    'own_code_engine.py', 'requirements-code-engine.txt', 'docs/own-code-engine.md',
     'python_function_decoding.py', 'server_backend.py', 'model_backends.py', 'requirements-inference.txt',
     'scripts/start_nppai.py', 'scripts/check_dense_runtime_parity.py',
     'docs/notepad-setup-pl.md', 'docs/model-format.md', 'docs/validated-generation.md',

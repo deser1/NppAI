@@ -46,3 +46,6 @@ C:\\NppAI_Telemetry.jsonl
 
 # Retained training diagnostics contain hashes/losses, not datasets or weights.
 !docs/evidence/training-reproducibility/*.jsonl
+
+# Own multilingual code-engine checkpoints are generated artifacts.
+*.nppaicode

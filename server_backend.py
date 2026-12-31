@@ -76,7 +76,18 @@ def configured_inference_backend() -> DenseLocalBackend:
         if width: options["prompt_bytes"] = width
         if profile == "1": options["python_functions"] = True
         try:
-            inference_backend = DenseLocalBackend(path, **options)
+            if Path(path).suffix.lower() == ".nppaicode":
+                if options:
+                    raise ValueError("The own code engine uses its own multilingual prompt format")
+                try:
+                    from own_code_engine import OwnCodeBackend
+                    import torch
+                    torch.set_num_threads(2)
+                    inference_backend = OwnCodeBackend(path)
+                except Exception as exc:
+                    raise BackendUnavailable("Cannot load own code checkpoint; check file and tensor runtime") from exc
+            else:
+                inference_backend = DenseLocalBackend(path, **options)
         except ValueError as exc:
             raise BackendUnavailable("Invalid inference profile: " + str(exc)) from None
     return inference_backend
@@ -93,6 +104,11 @@ def generate_with_configured_model(payload: GenerationRequest) -> GenerationResp
 def inspect_configured_model() -> dict:
     try:
         backend = configured_inference_backend()
+        if hasattr(backend, "context_bytes"):
+            return {"protocol_version": 1, "status": "ready", "backend": "nppai-code-rope-v1",
+                    "model_id": backend.model_id, "context_bytes": backend.context_bytes,
+                    "prompt_bytes": 0, "decode_profile": "own-byte-greedy-eos",
+                    "languages": ["python", "javascript", "cpp"], "quality": "experimental"}
         return {"protocol_version": 1, "status": "ready", "backend": "nppai-dense-v2",
                 "model_id": backend.model_id, "context_bytes": backend.weights["context"],
                 "prompt_bytes": getattr(backend, "prompt_bytes", 0),
@@ -260,7 +276,7 @@ async def inference_health(
         return await asyncio.shield(future)
     except BackendUnavailable:
         raise HTTPException(status_code=503, detail=
-            "NppAI model unavailable. Set NPPAI_INFERENCE_MODEL to a valid dense v2 byte .nppai file.") from None
+            "NppAI model unavailable. Set NPPAI_INFERENCE_MODEL to a valid own .nppai or .nppaicode file.") from None
     except Exception:
         logger.error("event=inference_readiness_failed")
         raise HTTPException(status_code=500, detail="NppAI model readiness failed") from None
