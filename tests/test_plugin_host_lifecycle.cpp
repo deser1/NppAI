@@ -384,7 +384,7 @@ int wmain(int argc, wchar_t** argv) {
             // Polish prerequisite error instead of leaving an Online label.
             SendMessageW(panel, WM_COMMAND, 2, 0);
             GetWindowTextW(status, text, 8192);
-            ok &= check(std::wstring(text).find(L"Zapisz plik Python") != std::wstring::npos,
+            ok &= check(std::wstring(text).find(L"Zapisz dokument") != std::wstring::npos,
                         "generation prerequisite errors are visible in Polish");
             SCNotification language{};
             language.nmhdr.code = NPPN_NATIVELANGCHANGED;

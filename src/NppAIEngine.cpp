@@ -1138,8 +1138,9 @@ Tensor NppAIEngine::forward(const std::vector<int> &inputTokens) {
 
 std::string NppAIEngine::generate(const std::string &prompt, int maxTokens,
                                   std::function<void(char, bool)> onToken,
-                                  std::function<void(int)> onRemove) {
+                                  std::function<void(int)> onRemove, bool* endedWithEos) {
   std::lock_guard<std::mutex> lock(engineMutex);
+  if (endedWithEos) *endedWithEos = false;
   if (dim == 0)
     return "Model nie jest zaladowany!";
 
@@ -1185,8 +1186,10 @@ std::string NppAIEngine::generate(const std::string &prompt, int maxTokens,
     }
 
     // Warunek stopu (zakładamy 0 jako EOS)
-    if (nextToken == 0)
+    if (nextToken == 0) {
+      if (endedWithEos) *endedWithEos = true;
       break;
+    }
 
     // EOS is a control token, not a NUL byte in returned source code.
     tokens.push_back(nextToken);

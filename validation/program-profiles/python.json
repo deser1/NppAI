@@ -1,0 +1,1 @@
+{"language":"python","source":"main.py","build":["python3","-I","-B","-m","py_compile","main.py"],"run":["python3","-I","-B","main.py"]}

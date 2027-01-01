@@ -66,6 +66,9 @@ jobs:
           Copy-Item "README.md" "$packageRoot\\README.md"
           Copy-Item "docs\\model-format.md" "$packageRoot\\model-format.md"
           Copy-Item "sandbox_validate.py" "$packageRoot\sandbox_validate.py"
+          Copy-Item "program_validate.py" "$packageRoot\program_validate.py"
+          Copy-Item "validation" "$packageRoot\validation" -Recurse -Force
+          Copy-Item "docs/whole-program-chat.md" "$packageRoot\whole-program-chat.md"
           New-Item -ItemType Directory -Force "$packageRoot\docs", "$packageRoot\examples" | Out-Null
           Copy-Item "docs\validated-generation.md" "$packageRoot\docs\validated-generation.md"
           foreach ($doc in @('notepad-setup-pl.md','model-format.md','automatic-plugin-mode.md','model-backends.md','release-readiness.md','stable-readiness.md','fallible-planner-training.md')) {

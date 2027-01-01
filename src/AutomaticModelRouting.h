@@ -11,5 +11,5 @@ Decision select(Mode mode, bool localReady, std::size_t promptBytes,
                 std::size_t localContext, bool remoteConfigured);
 std::string encodeRequest(const std::string& task, const std::string& context,
                           const std::string& assistantPrefix, int maxTokens);
-std::string decodeResponse(const std::string& json, int maxTokens);
+std::string decodeResponse(const std::string& json, int maxTokens, bool requireEos = false);
 }

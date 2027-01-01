@@ -89,7 +89,8 @@ public:
         const std::string& prompt,
         int maxTokens = 512,
         std::function<void(char, bool)> onToken = nullptr,
-        std::function<void(int)> onRemove = nullptr);
+        std::function<void(int)> onRemove = nullptr,
+        bool* endedWithEos = nullptr);
 
     void stopGeneration() { cancelRequested = true; }
     int contextCapacity() {

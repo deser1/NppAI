@@ -1,0 +1,1 @@
+{"language":"javascript","source":"main.js","build":["node","--check","main.js"],"run":["node","main.js"]}

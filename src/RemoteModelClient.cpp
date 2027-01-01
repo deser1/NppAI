@@ -22,7 +22,7 @@ void require(bool ok) {
 }
 namespace RemoteModelClient {
 std::string generate(const std::string& endpoint, const std::string& key,
-                     const std::string& body, int budget, const std::atomic<bool>& cancelled) {
+                     const std::string& body, int budget, const std::atomic<bool>& cancelled, bool requireEos) {
     if (key.empty() || key.size() > 4096) throw std::runtime_error("Invalid model API key");
     for (unsigned char c : key) if (c < 33 || c > 126) throw std::runtime_error("Invalid model API key");
     auto url = wide(endpoint);
@@ -69,6 +69,6 @@ std::string generate(const std::string& endpoint, const std::string& key,
         json.append(buffer, received);
     } while (received);
     if (cancelled) throw std::runtime_error("Generation cancelled");
-    return AutomaticModelRouting::decodeResponse(json, budget);
+    return AutomaticModelRouting::decodeResponse(json, budget, requireEos);
 }
 }

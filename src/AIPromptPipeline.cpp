@@ -26,6 +26,21 @@ bool identifier(const std::string& name) {
 GenerationRequest prepare(const std::string& task, const std::string& context) {
     GenerationRequest request;
     std::string instruction = task;
+    if (task.rfind("@program", 0) == 0) {
+        const auto newline = task.find('\n');
+        const auto language = trim(task.substr(8, newline == std::string::npos ? std::string::npos : newline - 8));
+        const auto description = newline == std::string::npos ? "" : trim(task.substr(newline + 1));
+        static const std::regex languageId("[a-z][a-z0-9_+-]{0,31}");
+        if (task.size() < 9 || (task[8] != ' ' && task[8] != '\t') ||
+            !std::regex_match(language, languageId) || description.empty()) {
+            request.error = "Use @program language on the first line, then describe the complete program.";
+            return request;
+        }
+        request.wholeProgram = true;
+        request.language = language == "c++" ? "cpp" : language == "js" ? "javascript" : language == "py" ? "python" : language;
+        instruction = "@language " + request.language + "\n" + description +
+            "\nReturn only the complete standalone program, including its entry point. No Markdown fences, omitted parts or placeholders.";
+    }
     const std::string directive = "@python-signature";
     if (task.rfind(directive, 0) == 0) {
         const auto newline = task.find('\n');

@@ -21,6 +21,15 @@ int wmain(int argc, wchar_t** argv) {
         ok &= pass.exitCode == 0 && pass.diagnostics.find("fixture syntax: authored input") != std::string::npos;
         auto fail = process.run("fail", true, [] { return false; });
         ok &= fail.exitCode == 1 && fail.diagnostics.find("fixture tests") != std::string::npos;
+        const auto profile = directory / L"program profile.json";
+        std::ofstream(profile) << "{\"language\":\"rust\"}";
+        SetEnvironmentVariableW(L"NPPAI_PROGRAM_PROFILE", profile.c_str());
+        SetEnvironmentVariableW(L"NPPAI_PROGRAM_TESTS", cases.c_str());
+        PythonValidationProcess program(argv[2], "rust");
+        // Profile/tests are captured with the document and staged immutably.
+        std::ofstream(profile) << "{\"language\":\"changed\"}";
+        auto programResult = program.run("authored program", false, [] { return false; });
+        ok &= programResult.exitCode == 0 && programResult.diagnostics.find("authored program") != std::string::npos;
         auto flood = process.run("flood", false, [] { return false; });
         ok &= flood.exitCode == 2;
         std::atomic<bool> cancel{false};

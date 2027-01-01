@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <chrono>
 #include <fstream>
+#include <iterator>
 #include <random>
 #include <stdexcept>
 #include <vector>
@@ -48,15 +49,27 @@ void write(const std::filesystem::path& path, const std::string& text) {
     if (!output) throw std::runtime_error("Cannot stage validation input");
 }
 }
-PythonValidationProcess::PythonValidationProcess(const std::filesystem::path& bundledScript) {
+PythonValidationProcess::PythonValidationProcess(const std::filesystem::path& bundledScript, const std::string& programLanguage) {
+    language_ = programLanguage;
     python_ = environment(L"NPPAI_VALIDATION_PYTHON");
     script_ = bundledScript;
     image_ = environment(L"NPPAI_VALIDATION_IMAGE");
-    const std::filesystem::path cases = environment(L"NPPAI_TEST_CASES");
+    const std::filesystem::path cases = environment(language_.empty() ? L"NPPAI_TEST_CASES" : L"NPPAI_PROGRAM_TESTS");
+    if (!language_.empty()) {
+        const std::filesystem::path profile = environment(L"NPPAI_PROGRAM_PROFILE");
+        if (!profile.is_absolute() || !std::filesystem::is_regular_file(profile) || std::filesystem::file_size(profile) > 65536)
+            throw std::runtime_error("Configure program validation: NPPAI_PROGRAM_PROFILE");
+        std::ifstream input(profile, std::ios::binary);
+        profile_.resize(65537);
+        input.read(&profile_[0], static_cast<std::streamsize>(profile_.size()));
+        profile_.resize(static_cast<std::size_t>(input.gcount()));
+        if (input.bad() || profile_.size() > 65536) throw std::runtime_error("Cannot read program profile");
+    }
     if (!python_.is_absolute() || !std::filesystem::is_regular_file(python_) ||
         !std::filesystem::is_regular_file(script_) || !cases.is_absolute() ||
         !std::filesystem::is_regular_file(cases) || image_.empty())
-        throw std::runtime_error("Configure Python validation: NPPAI_VALIDATION_PYTHON, NPPAI_VALIDATION_IMAGE, NPPAI_TEST_CASES");
+        throw std::runtime_error(language_.empty() ? "Configure Python validation: NPPAI_VALIDATION_PYTHON, NPPAI_VALIDATION_IMAGE, NPPAI_TEST_CASES" :
+            "Configure program validation: NPPAI_VALIDATION_PYTHON, NPPAI_VALIDATION_IMAGE, NPPAI_PROGRAM_TESTS");
     if (std::filesystem::file_size(cases) > 65536)
         throw std::runtime_error("Test suite exceeds 64 KiB");
     std::ifstream input(cases, std::ios::binary);
@@ -80,6 +93,11 @@ AgentCommandResult PythonValidationProcess::run(const std::string& source, bool 
             L"--cases", cases.wstring(), L"--cancel-file", cancel.wstring(), L"--image", image_};
         std::wstring command;
         for (const auto& argument : arguments) { if (!command.empty()) command += L' '; command += quote(argument); }
+        if (!language_.empty()) {
+            const auto profile = temp.path / L"profile.json";
+            write(profile, profile_);
+            command += L" --profile " + quote(profile.wstring()) + L" --language " + quote(std::wstring(language_.begin(), language_.end()));
+        }
         SECURITY_ATTRIBUTES security{sizeof(SECURITY_ATTRIBUTES), nullptr, TRUE};
         Handle readPipe, writePipe, nullInput, job, process, thread;
         if (!CreatePipe(&readPipe.value, &writePipe.value, &security, 0) ||
