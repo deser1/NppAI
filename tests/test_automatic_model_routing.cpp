@@ -33,6 +33,12 @@ int main(int argc, char** argv) {
         check(json.find("\"assistant_prefix\":\"def f():\\u000a    \"") != std::string::npos);
         const std::string base = "{\"protocol_version\":1,\"model_id\":\"m\",\"output\":\"a\\n\\u017c\\ud83d\\ude00\",\"generated_tokens\":3,\"finish_reason\":\"length\"}";
         check(decodeResponse(base, 3) == "a\n\xc5\xbc\xf0\x9f\x98\x80");
+        bool incompleteRejected = false;
+        try { decodeResponse(base, 3, true); } catch (const std::exception&) { incompleteRejected = true; }
+        check(incompleteRejected);
+        auto complete = base;
+        complete.replace(complete.find("length"), 6, "eos");
+        check(decodeResponse(complete, 3, true) == decodeResponse(base, 3));
         const std::string bad[] = {
             "{}", base + "x", base.substr(0, base.size() - 1) + ",\"output\":\"b\"}",
             "{\"protocol_version\":true}", "{\"protocol_version\":01}",

@@ -41,6 +41,8 @@ jobs:
       run: |
         $pluginOutput = switch ('${{ matrix.build_platform }}') { 'x64' { 'bin64' } 'Win32' { 'bin' } 'ARM64' { 'arm64' } }
         Copy-Item sandbox_validate.py (Join-Path $pluginOutput 'sandbox_validate.py')
+        Copy-Item program_validate.py (Join-Path $pluginOutput 'program_validate.py')
+        Copy-Item validation (Join-Path $pluginOutput 'validation') -Recurse -Force
 
     - name: Archive artifacts for x64
       if: matrix.build_platform == 'x64' && matrix.build_configuration == 'Release'
@@ -50,6 +52,8 @@ jobs:
           path: |
             bin64/NppAI.dll
             bin64/sandbox_validate.py
+            bin64/program_validate.py
+            bin64/validation/
 
     - name: Archive artifacts for Win32
       if: matrix.build_platform == 'Win32' && matrix.build_configuration == 'Release'
@@ -59,6 +63,8 @@ jobs:
           path: |
             bin/NppAI.dll
             bin/sandbox_validate.py
+            bin/program_validate.py
+            bin/validation/
 
     - name: Archive artifacts for ARM64
       if: matrix.build_platform == 'ARM64' && matrix.build_configuration == 'Release'
@@ -68,6 +74,8 @@ jobs:
           path: |
             arm64/NppAI.dll
             arm64/sandbox_validate.py
+            arm64/program_validate.py
+            arm64/validation/
 
 
   backend-tests:

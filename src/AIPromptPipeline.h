@@ -9,6 +9,8 @@ struct GenerationRequest {
     std::string inferencePrompt;
     std::string assistantPrefix;
     std::string error;
+    bool wholeProgram = false;
+    std::string language;
 };
 GenerationRequest prepare(const std::string& prompt, const std::string& currentContext);
 void streamPrefix(const GenerationRequest& request, const std::function<void(char, bool)>& onToken);

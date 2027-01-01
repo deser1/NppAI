@@ -7,6 +7,7 @@ struct ValidatedGenerationRequest {
     std::string task, context, path, original;
     std::size_t selectionStart = 0, selectionEnd = 0;
     bool allowOnlineEscalation = false;
+    bool wholeProgram = false;
 };
 struct GeneratedCandidate { std::string code; bool online = false; std::string reason; };
 struct ValidatedGenerationResult {

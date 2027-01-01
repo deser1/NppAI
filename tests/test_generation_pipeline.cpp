@@ -133,22 +133,24 @@ int main() {
         return 1;
     }
 
+    bool limitedEndedWithEos = true;
     const std::string mergedResult =
-        mergedEngine.generate("AB", 1, [](char, bool) {}, [](int) {});
+        mergedEngine.generate("AB", 1, [](char, bool) {}, [](int) {}, &limitedEndedWithEos);
     const std::string fallbackResult =
         fallbackEngine.generate("AB", 1, [](char, bool) {}, [](int) {});
     int eosCallbacks = 0;
+    bool endedWithEos = false;
     // C has zero embedding in this fixture, so tied logits select token 0.
     const std::string eosResult = mergedEngine.generate("C", 8,
-        [&eosCallbacks](char, bool) { ++eosCallbacks; }, [](int) {});
+        [&eosCallbacks](char, bool) { ++eosCallbacks; }, [](int) {}, &endedWithEos);
     std::filesystem::remove_all(root);
 
-    if (eosResult != "C" || eosCallbacks != 0) {
+    if (eosResult != "C" || eosCallbacks != 0 || !endedWithEos) {
         std::cerr << "FAIL: EOS must not appear in returned text or callbacks\n";
         return 1;
     }
 
-    if (mergedResult != "ABX") {
+    if (mergedResult != "ABX" || limitedEndedWithEos) {
         std::cerr << "FAIL: merged-token generation did not select X\n";
         return 1;
     }

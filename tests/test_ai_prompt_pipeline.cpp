@@ -64,6 +64,17 @@ int main() {
                     "malformed signature is rejected without streaming");
     }
 
+    for (const auto& language : {"python", "javascript", "cpp", "rust", "go", "csharp"}) {
+        const auto program = AIPromptPipeline::prepare(std::string("@program ") + language + "\nRead input and print the sum.", "");
+        ok &= check(program.error.empty() && program.wholeProgram && program.language == language && program.assistantPrefix.empty(),
+                    "program mode has an explicit language and no function-only prefix");
+        ok &= check(program.task.find(std::string("@language ") + language + "\nRead input") == 0 && program.task.find("entry point") != std::string::npos,
+                    "complete-program task reaches the own backend");
+    }
+    ok &= check(AIPromptPipeline::prepare("@program c++\r\nPrint a result.", "").language == "cpp", "C++ alias is normalized");
+    for (const auto& invalid : {"@program", "@program python", "@program python\n ", "@program ../cpp\nTask", "@programx cpp\nTask", "@program python extra\nTask"})
+        ok &= check(!AIPromptPipeline::prepare(invalid, "").error.empty(), "malformed program directives fail before generation");
+
     if (!ok)
         return 1;
 

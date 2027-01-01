@@ -64,6 +64,18 @@ int main() {
         result = ValidatedGeneration::run(request,
             [](const auto&, const auto&, bool) { return GeneratedCandidate{std::string(131073, 'x'), false}; }, {}, [] { return false; });
         check(result.blocked && result.patch.empty(), "oversized candidate never enters diff construction");
+        request.wholeProgram = true;
+        request.selectionStart = 1;
+        result = ValidatedGeneration::run(request, {}, {}, [] { return false; });
+        check(result.blocked && result.patch.empty(), "whole program cannot silently replace only a selection");
+        request.selectionStart = 0;
+        generated = 0;
+        result = ValidatedGeneration::run(request,
+            [&](const auto&, const std::string& context, bool) {
+                if (generated) check(context.find("corrected complete standalone program") != std::string::npos, "program repairs retain whole-program instruction");
+                ++generated; return GeneratedCandidate{generated == 1 ? "broken" : "whole-program", false};
+            }, [](const std::string& code, bool) { return AgentCommandResult{code == "whole-program" ? 0 : 1, "compile diagnostic"}; }, [] { return false; });
+        check(result.ready() && result.patch.proposedText == "whole-program", "whole-program repair and review work through existing validation flow");
         std::cout << "Validated generation, escalation, review and cancellation tests passed\n";
         return 0;
     } catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; }

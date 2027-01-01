@@ -100,6 +100,12 @@ def main(executable, dll_path):
             assert generate(b'@python-signature f(x)\nReturn x.', b'') == b'def f(x):\n    ok'
             assert seen[-1][2]['prompt'] == 'Implement f(x). Return x.'
             assert seen[-1][2]['assistant_prefix'] == 'def f(x):\n    '
+            assert generate(b'@program cpp\nRead two integers and print their sum.', b'').startswith(b'ERROR:'), 'truncated programs must not pass'
+            Handler.raw = json.dumps({'protocol_version':1,'model_id':'fixture','output':'complete-fixture','generated_tokens':3,'finish_reason':'eos'}).encode()
+            assert generate(b'@program cpp\nRead two integers and print their sum.', b'') == b'complete-fixture'
+            assert seen[-1][2]['prompt'].startswith('@language cpp\nRead two integers')
+            assert 'entry point' in seen[-1][2]['prompt'] and seen[-1][2]['assistant_prefix'] == ''
+            Handler.raw = None
             polish = 'wygeneruj kod na silnię'
             assert generate(polish.encode('utf-8'), b'') == b'ok'
             assert seen[-1][2]['prompt'] == polish, 'Polish prompt was corrupted before HTTP transport'

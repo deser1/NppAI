@@ -270,3 +270,8 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME PythonValidationProcess COMMAND TestPythonValidationProcess ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixture_validator_process.py)
     set_tests_properties(PythonValidationProcess PROPERTIES TIMEOUT 30)
 endif()
+
+add_custom_command(TARGET NppAI POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    ${CMAKE_CURRENT_SOURCE_DIR}/program_validate.py $<TARGET_FILE_DIR:NppAI>/program_validate.py)
+add_custom_command(TARGET NppAI POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_CURRENT_SOURCE_DIR}/validation $<TARGET_FILE_DIR:NppAI>/validation)

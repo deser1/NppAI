@@ -132,16 +132,19 @@ std::wstring generationErrorText(const std::string& error) {
     return Loc(L"Serwer NppAI działa, ale model jest niedostępny lub zajęty. Sprawdź NPPAI_INFERENCE_MODEL i okno serwera; model musi być zgodnym plikiem .nppai.",
                L"NppAI is reachable, but the model is unavailable or busy. Check NPPAI_INFERENCE_MODEL and the server console; a compatible .nppai file is required.");
   if (error.find("Online model returned HTTP 422") == 0)
-    return Loc(L"Zapytanie lub kontekst przekracza możliwości modelu NppAI. Skróć kontekst albo użyj zgodnego modelu z większym oknem kontekstu.",
-               L"The request/context exceeds NppAI model capacity. Reduce context or use a compatible model with a larger context window.");
+    return Loc(L"Model NppAI odrzucił zapytanie: sprawdź obsługiwany język oraz limit kontekstu i odpowiedzi. Samo wskazanie języka nie uczy modelu jego składni.",
+               L"NppAI rejected this request: check supported languages and context/output capacity. Selecting a language does not train its syntax.");
+  if (error.find("Configure program validation:") == 0)
+    return Loc(L"Skonfiguruj testy całego programu: NPPAI_PROGRAM_PROFILE, NPPAI_PROGRAM_TESTS, NPPAI_VALIDATION_PYTHON i NPPAI_VALIDATION_IMAGE. Instrukcja: docs/whole-program-chat.md.",
+               L"Configure whole-program tests: NPPAI_PROGRAM_PROFILE, NPPAI_PROGRAM_TESTS, NPPAI_VALIDATION_PYTHON and NPPAI_VALIDATION_IMAGE. See docs/whole-program-chat.md.");
   if (error.find("Configure Python validation:") == 0)
     return Loc(L"Odpowiedź NppAI jest w podglądzie. Aby włączyć Zastosuj, skonfiguruj walidację: NPPAI_VALIDATION_PYTHON, NPPAI_VALIDATION_IMAGE i NPPAI_TEST_CASES. Instrukcja: docs/notepad-setup-pl.md.",
                L"NppAI response is in the preview. To enable Apply, configure NPPAI_VALIDATION_PYTHON, NPPAI_VALIDATION_IMAGE and NPPAI_TEST_CASES. See docs/notepad-setup-pl.md.");
-  if (error == "Validated generation currently requires a UTF-8 Python document")
-    return Loc(L"Zapisz plik Python (.py) w kodowaniu UTF-8 i spróbuj ponownie.", L"Save a Python (.py) file as UTF-8 and try again.");
+  if (error == "Validated generation currently requires a UTF-8 document")
+    return Loc(L"Zapisz dokument w kodowaniu UTF-8 i spróbuj ponownie.", L"Save the document as UTF-8 and try again.");
   if (error == "This validation profile supports Python (.py or @python-signature)")
-    return Loc(L"Zapisz dokument jako plik .py lub użyj @python-signature w pierwszej linii zapytania.",
-               L"Save the document as .py or use @python-signature on the first prompt line.");
+    return Loc(L"Cały program: użyj @program język w pierwszej linii, potem opisz zadanie. Dla funkcji Python użyj pliku .py lub @python-signature.",
+               L"For a whole program use @program language on the first line, then describe the task. For Python functions use .py or @python-signature.");
   return Utf8ToUtf16(error);
 }
 constexpr UINT ValidationStatusMessage = WM_APP + 61;
@@ -242,7 +245,7 @@ void ExecuteAIGeneration() {
     if (view != 0 && view != 1) throw std::runtime_error("No active editor");
     const HWND editor = view == 0 ? nppData._scintillaMainHandle : nppData._scintillaSecondHandle;
     if (SendMessage(editor, SCI_GETCODEPAGE, 0, 0) != SC_CP_UTF8)
-      throw std::runtime_error("Validated generation currently requires a UTF-8 Python document");
+      throw std::runtime_error("Validated generation currently requires a UTF-8 document");
     auto pending = std::make_unique<PendingGeneration>();
     pending->editor = editor;
     pending->document = SendMessage(editor, SCI_GETDOCPOINTER, 0, 0);
@@ -251,15 +254,22 @@ void ExecuteAIGeneration() {
     pending->request.path = currentFilePath();
     std::string extension = std::filesystem::u8path(pending->request.path).extension().u8string();
     std::transform(extension.begin(), extension.end(), extension.begin(), [](unsigned char c) { return char(std::tolower(c)); });
-    if (extension != ".py" && parsed.assistantPrefix.empty())
+    if (!parsed.wholeProgram && extension != ".py" && parsed.assistantPrefix.empty())
       throw std::runtime_error("This validation profile supports Python (.py or @python-signature)");
+    pending->request.wholeProgram = parsed.wholeProgram;
     pending->request.original = editorText(editor);
     pending->request.selectionStart = static_cast<std::size_t>(SendMessage(editor, SCI_GETSELECTIONSTART, 0, 0));
     pending->request.selectionEnd = static_cast<std::size_t>(SendMessage(editor, SCI_GETSELECTIONEND, 0, 0));
     if (pending->request.selectionStart > pending->request.selectionEnd || pending->request.selectionEnd > pending->request.original.size())
       throw std::runtime_error("Selection changed while capturing the document");
+    if (parsed.wholeProgram) {
+      pending->request.selectionStart = 0;
+      pending->request.selectionEnd = pending->request.original.size();
+    }
     pending->request.allowOnlineEscalation = AIManager::getInstance().mayEscalateOnline();
-    const auto validatorScript = std::filesystem::path(getPluginDllDirectory()) / "sandbox_validate.py";
+    const auto validatorScript = std::filesystem::path(getPluginDllDirectory()) /
+        (parsed.wholeProgram ? "program_validate.py" : "sandbox_validate.py");
+    const auto programLanguage = parsed.language;
     pending->epoch = ++generationEpoch;
     const auto epoch = pending->epoch;
     const HWND panel = g_hAIPanel;
@@ -268,17 +278,17 @@ void ExecuteAIGeneration() {
     SetWindowTextW(g_hBtn, Loc(L"Zatrzymaj", L"Stop").c_str());
     SetWindowTextW(g_hHistory, Loc(L"Generowanie propozycji; dokument pozostaje bez zmian.",
                                  L"Generating a proposal; the document remains unchanged.").c_str());
-    std::thread([pending = std::move(pending), validatorScript, panel, epoch]() mutable {
+    std::thread([pending = std::move(pending), validatorScript, programLanguage, panel, epoch]() mutable {
       try {
         std::shared_ptr<PythonValidationProcess> validator;
-        if (!pending->request.path.empty()) {
+        if (!pending->request.wholeProgram && !pending->request.path.empty()) {
           RAGManager::getInstance().loadDatabase(pending->request.path + ".rag_db");
           pending->request.context = RepositoryContext::limit(RAGManager::getInstance().retrieveContext(
               RepositoryContext::buildQuery(pending->request.task, pending->request.path), 5));
         }
         const auto start = pending->request.selectionStart;
         const auto count = pending->request.selectionEnd - start;
-        if (!pending->request.original.empty())
+        if (!pending->request.wholeProgram && !pending->request.original.empty())
           pending->request.context += "\n[Captured Python document excerpt around the original selection]\n" +
               pending->request.original.substr(start > 2048 ? start - 2048 : 0, (std::min)(count + 4096, std::size_t(12288)));
         GenerationStreamRouter progress(nullptr, nullptr, nullptr,
@@ -292,10 +302,10 @@ void ExecuteAIGeneration() {
                     reason = status; online = status.find("Online:") == 0; postGenerationStatus(panel, epoch, status);
                   }, forceOnline);
               return GeneratedCandidate{code, online, reason};
-            }, [&validator, validatorScript, cancelled](const std::string& code, bool tests) {
+            }, [&validator, validatorScript, programLanguage, cancelled](const std::string& code, bool tests) {
               // Keep a generated proposal visible even when validation is not
               // configured. Validation failure still keeps Apply disabled.
-              if (!validator) validator = std::make_shared<PythonValidationProcess>(validatorScript);
+              if (!validator) validator = std::make_shared<PythonValidationProcess>(validatorScript, programLanguage);
               return validator->run(code, tests, cancelled);
             },
             cancelled, &progress);
@@ -383,8 +393,8 @@ LRESULT CALLBACK AIPanelProc(HWND hwnd, UINT msg, WPARAM wParam,
     // Pole jawnej odpowiedzi AI na samej górze
     g_hHistory = CreateWindowExW(
         WS_EX_CLIENTEDGE, L"EDIT",
-        Loc(L"Panel odpowiedzi AI gotowy.\r\nSerwer własnego modelu: scripts/start_nppai.py --model PLIK.nppai --notepad notepad++.exe. Instrukcja: docs/notepad-setup-pl.md.\r\nTryb funkcji Python: wpisz @python-signature nazwa(argumenty) w pierwszej linii, a opis w kolejnej.\r\n",
-            L"AI response panel ready.\r\nOwn-model server: scripts/start_nppai.py --model FILE.nppai --notepad notepad++.exe. Guide: docs/notepad-setup-pl.md.\r\nPython function mode: enter @python-signature name(arguments) on the first line, then the task description.\r\n")
+        Loc(L"Panel odpowiedzi AI gotowy.\r\nCały program: @program język w pierwszej linii, opis działania w kolejnej. Testy: docs/whole-program-chat.md.\r\nSerwer własnego modelu: scripts/start_nppai.py --model PLIK.nppai --notepad notepad++.exe. Instrukcja: docs/notepad-setup-pl.md.\r\nTryb funkcji Python: wpisz @python-signature nazwa(argumenty) w pierwszej linii, a opis w kolejnej.\r\n",
+            L"AI response panel ready.\r\nWhole program: @program language on the first line, task description below. Tests: docs/whole-program-chat.md.\r\nOwn-model server: scripts/start_nppai.py --model FILE.nppai --notepad notepad++.exe. Guide: docs/notepad-setup-pl.md.\r\nPython function mode: enter @python-signature name(arguments) on the first line, then the task description.\r\n")
             .c_str(),
         WS_CHILD | WS_VISIBLE | WS_BORDER | ES_AUTOVSCROLL | ES_MULTILINE |
             ES_READONLY,

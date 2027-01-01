@@ -1,0 +1,1 @@
+{"language":"cpp","source":"main.cpp","build":["g++","-std=c++17","-O0","main.cpp","-o","program"],"run":["./program"]}

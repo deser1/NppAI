@@ -134,7 +134,7 @@ std::string AIManager::generateCode(const std::string &prompt,
   auto online = [&]() {
     const auto json = AutomaticModelRouting::encodeRequest(request.task, currentContext,
                                                           request.assistantPrefix, budget);
-    const auto result = RemoteModelClient::generate(endpoint, key, json, budget, generationCancelled);
+    const auto result = RemoteModelClient::generate(endpoint, key, json, budget, generationCancelled, request.wholeProgram);
     if (!request.assistantPrefix.empty() && result.compare(0, request.assistantPrefix.size(), request.assistantPrefix) != 0)
       throw std::runtime_error("Online model did not preserve requested function prefix");
     if (!hasCode(result.substr(request.assistantPrefix.size())))
@@ -151,6 +151,7 @@ std::string AIManager::generateCode(const std::string &prompt,
   // preserve native streaming; never retry remotely after publishing code.
   std::string pending = request.assistantPrefix;
   bool published = false;
+  bool endedWithEos = false;
   const auto generated = engine.generate(request.inferencePrompt, budget,
       [&](char c, bool thought) {
         if (generationCancelled) return;
@@ -166,8 +167,10 @@ std::string AIManager::generateCode(const std::string &prompt,
         if (generationCancelled) return;
         if (published) { if (onRemove) onRemove(count); }
         else if (count > 0) pending.erase(pending.size() - (std::min)(pending.size(), std::size_t(count)));
-      });
+      }, &endedWithEos);
   if (generationCancelled) throw std::runtime_error("Generation cancelled");
+  if (request.wholeProgram && !endedWithEos)
+    throw std::runtime_error("Complete program generation stopped before EOS; proposal is incomplete");
   const auto output = AIPromptPipeline::extractResponse(generated, request.basePrompt);
   if (!hasCode(output.substr((std::min)(output.size(), request.assistantPrefix.size())))) {
     if (!published && mode == AutomaticModelRouting::Mode::Automatic && remote) {

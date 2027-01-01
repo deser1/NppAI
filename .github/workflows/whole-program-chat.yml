@@ -1,0 +1,32 @@
+name: Whole program chat validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/whole-program-chat.yml'
+      - 'program_validate.py'
+      - 'validation/**'
+      - 'docker/program-validator.Dockerfile'
+      - 'tests/test_program_validate.py'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build four-language standalone-program sandbox
+        run: |
+          docker build -t nppai-program-validator -f docker/program-validator.Dockerfile .
+          echo "NPPAI_VALIDATION_IMAGE=$(docker image inspect nppai-program-validator --format '{{.Id}}')" >> "$GITHUB_ENV"
+      - name: Validate authored complete programs and reject broken ones
+        env:
+          NPPAI_PROGRAM_INTEGRATION: '1'
+        run: python -m unittest discover -s tests -p test_program_validate.py -v
+      - name: Require container cleanup
+        if: always()
+        run: test -z "$(docker ps -aq --filter name=nppai-program-)"

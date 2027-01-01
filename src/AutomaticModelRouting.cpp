@@ -130,7 +130,7 @@ class Reader {
     }
 public:
     explicit Reader(const std::string& input) : text(input) {}
-    std::string read(int budget) {
+    std::string read(int budget, bool requireEos) {
         if (text.size() > 16384) fail();
         std::map<std::string, bool> seen;
         std::string output, model, finish;
@@ -152,6 +152,7 @@ public:
         if (pos != text.size() || seen.size() != 5 || version != 1 || tokens < 0 ||
             tokens > budget || model.empty() || characters(model) > 128 || characters(output) > 2048 ||
             (finish != "eos" && finish != "length") || output.find('\0') != std::string::npos) fail();
+        if (requireEos && finish != "eos") throw std::runtime_error("Complete program generation stopped before EOS; proposal is incomplete");
         return output;
     }
 };
@@ -164,5 +165,5 @@ std::string encodeRequest(const std::string& task, const std::string& context,
     return "{\"protocol_version\":1,\"prompt\":" + quote(task) + ",\"context\":" + quote(context) +
         ",\"assistant_prefix\":" + quote(prefix) + ",\"max_new_tokens\":" + std::to_string(budget) + "}";
 }
-std::string decodeResponse(const std::string& json, int budget) { return Reader(json).read(budget); }
+std::string decodeResponse(const std::string& json, int budget, bool requireEos) { return Reader(json).read(budget, requireEos); }
 }
