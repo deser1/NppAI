@@ -1,0 +1,13 @@
+{
+  "version": 4,
+  "seed": 419,
+  "updates": 2048,
+  "intent_weight": 0.25,
+  "positive_batch": {"v1":2,"v2_single":2,"v2_composition":2,"complete_program":6},
+  "arms": "detached: classifier learns on detached prompt features; joint: classifier gradient also updates the own generator",
+  "task_scope": "12 authored integer algorithm families, Python/JavaScript/C++; learned closed-set recognition, not arbitrary task understanding",
+  "budget": "512 generated UTF-8 bytes + EOS, context 1024, shared widened own v2 initialization",
+  "optimizer": "AdamW beta .9/.999 eps 1e-8 decay .01 clip 1; warmup32 to .0002, cosine floor .00002",
+  "gates": "each readout >=54/72 working programs, >=60/72 intent labels, >=18/24 working programs per language, zero lost old successful cases",
+  "promotion": false
+}
